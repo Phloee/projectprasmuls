@@ -1,0 +1,43 @@
+<h1>Pilih Program Studi</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Submit</button>
+</form>
+
+<!-- Modal -->
+<div id="summaryModal"
+  style="display:none; position:fixed; top:20%; left:30%; background:#fff; border:1px solid #000; padding:20px;">
+  <h2>Ringkasan Pilihan</h2>
+  <p><strong>Program:</strong> <span id="program"></span></p>
+  <p><strong>Jurusan Pertama:</strong> <span id="jurusan1"></span> - <span id="kampus1"></span></p>
+  <p><strong>Jurusan Kedua:</strong> <span id="jurusan2"></span> - <span id="kampus2"></span></p>
+
+  <button id="editBtn">Edit</button>
+  <button id="confirmBtn">Konfirmasi</button>
+</div>
+
+{% if pilihan %}
+<script>
+  // tampilkan data
+  document.getElementById('program').innerText = "{{ pilihan.program }}";
+  document.getElementById('jurusan1').innerText = "{{ pilihan.jurusan_pertama }}";
+  document.getElementById('kampus1').innerText = "{{ pilihan.kampus_pertama }}";
+  document.getElementById('jurusan2').innerText = "{{ pilihan.jurusan_kedua }}";
+  document.getElementById('kampus2').innerText = "{{ pilihan.kampus_kedua }}";
+
+  // tampilkan modal
+  var modal = document.getElementById('summaryModal');
+  modal.style.display = 'block';
+
+  // tombol Edit → tutup modal, tetap di page
+  document.getElementById('editBtn').onclick = function () {
+    modal.style.display = 'none';
+  }
+
+  // tombol Konfirmasi → redirect ke dashboard
+  document.getElementById('confirmBtn').onclick = function () {
+    window.location.href = "{% url 'mahasiswa:dashboard' %}";
+  }
+</script>
+{% endif %}

@@ -1,0 +1,15 @@
+<h1>Selamat datang, {{ user.first_name }}!</h1>
+
+{% if pilihan %}
+<h2>Program Studi yang Dipilih:</h2>
+<p><strong>Program:</strong> {{ pilihan.program }}</p>
+<p><strong>Jurusan Pertama:</strong> {{ pilihan.jurusan_pertama }} - {{ pilihan.kampus_pertama }}</p>
+<p><strong>Jurusan Kedua:</strong> {{ pilihan.jurusan_kedua }} - {{ pilihan.kampus_kedua }}</p>
+
+<a href="{% url 'program_studi:pilih_program' %}">Edit Pilihan Program Studi</a>
+{% else %}
+<p>Anda belum memilih program studi.</p>
+<a href="{% url 'program_studi:pilih_program' %}">Pilih Program Studi</a>
+{% endif %}
+
+<a href="{% url 'mahasiswa:logout' %}">Logout</a>

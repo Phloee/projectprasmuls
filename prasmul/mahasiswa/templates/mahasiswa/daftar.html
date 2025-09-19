@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Pendaftaran Mahasiswa</title>
+</head>
+
+<body>
+  <h1>Form Pendaftaran Mahasiswa</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Daftar</button>
+  </form>
+</body>
+
+</html>
